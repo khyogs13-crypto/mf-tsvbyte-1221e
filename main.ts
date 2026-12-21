@@ -1,0 +1,2 @@
+let f=require('fs'),[n]=f.readdirSync('/input'),k=x=>x.split`\t`[1].replace(/\d+/g,y=>y.padStart(99,0))
+f.writeFileSync('/output/'+n.slice(0,-2)+'out',(f.readFileSync('/input/'+n)+'').slice(0,-1).split`\n`.sort((a,b)=>(a=k(a))<(b=k(b))?-1:a>b).join`\n`+'\n')
